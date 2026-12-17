@@ -10,12 +10,12 @@ export default function Welcome({ isActive }: { isActive: number }) {
         Hi!👋
       </p>
       <p className="mt-4 font-jost text-xl font-normal text-neutral-400">
-        Welcome to MacPaw Bootcamp 2023
+        Welcome to PetsPaw
       </p>
       <p className="mt-16 font-jost text-xl font-medium text-stone-900 dark:text-white">
-        Lets start using The Cat API
+        Let&apos;s start using The Cat API
       </p>
-      <div className="mt-8 flex flex-col self-center sm:flex-row sm:self-auto">
+      <div className="mt-8 flex w-full flex-col items-center gap-5 sm:flex-row sm:justify-between sm:gap-0">
         {rectangles.map((rectangle, i) => (
           <div key={rectangle.text}>
             <Link href={`/${rectangle.text.toLowerCase()}`}>
