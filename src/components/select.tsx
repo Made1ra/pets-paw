@@ -13,7 +13,7 @@ export default function Select({
     <select
       value={value}
       onChange={onChange}
-      className={`ml-4 h-10 cursor-pointer rounded-[0.625rem] bg-stone-50 hover:border hover:border-red-100 ${className}`}
+      className={`h-10 min-w-0 cursor-pointer appearance-none rounded-[0.625rem] bg-[url(/dropdown-12.svg)] bg-position-[right_0.625rem_center] bg-no-repeat py-2 pr-8 pl-2.5 text-base hover:inset-ring-2 hover:inset-ring-red-100 forced-colors:appearance-auto forced-colors:bg-none ${className}`}
     >
       {children}
     </select>

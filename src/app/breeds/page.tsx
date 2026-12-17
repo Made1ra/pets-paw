@@ -85,11 +85,11 @@ export default function Breeds() {
           <NavigationContainer>
             <SmallLink />
             <LargeTextButton>BREEDS</LargeTextButton>
-            <div className="flex min-w-[12rem] flex-1 flex-wrap items-center gap-y-2.5 max-sm:min-w-full">
+            <div className="flex min-w-[12rem] flex-1 flex-wrap items-center gap-2.5 max-sm:min-w-full sm:ml-2.5">
               <Select
                 value={breedValue}
                 onChange={handleChangeBreedValue}
-                className="min-w-[7rem] flex-1 max-sm:ml-0 max-sm:min-w-full dark:bg-stone-50/10 dark:text-neutral-400"
+                className="flex-1 basis-[7rem] bg-stone-50 text-[#8C8C8C] max-sm:basis-full dark:bg-stone-50/10 dark:text-neutral-400"
               >
                 <Option>All breeds</Option>
                 {breeds.map((breed) => (
@@ -100,7 +100,7 @@ export default function Breeds() {
                 <Select
                   value={value}
                   onChange={handleChangeValue}
-                  className="w-[6.3125rem] max-sm:ml-0 max-sm:flex-1 dark:bg-stone-50/10 dark:text-neutral-400"
+                  className="w-[6.625rem] bg-stone-50 text-[#8C8C8C] max-sm:flex-1 dark:bg-stone-50/10 dark:text-neutral-400"
                 >
                   <Option>Limit: 5</Option>
                   <Option>Limit: 10</Option>
