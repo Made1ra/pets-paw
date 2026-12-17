@@ -1,19 +1,14 @@
-export default function TextInput({
-  value,
-  onChange,
-  onKeyDown,
-}: {
-  value: string;
-  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-}) {
+export default function TextInput({ defaultValue }: { defaultValue: string }) {
   return (
     <input
+      type="search"
+      name="q"
+      aria-label="Search for breeds by name"
       placeholder="Search for breeds by name"
-      value={value}
-      onChange={onChange}
-      onKeyDown={onKeyDown}
-      className="min-w-0 flex-1 pl-4 font-jost text-xl font-normal leading-[1.875rem] text-neutral-400 outline-0 active:text-stone-900 dark:bg-neutral-700 dark:bg-opacity-5"
+      defaultValue={defaultValue}
+      required
+      pattern=".*\S.*"
+      className="min-w-0 flex-1 bg-transparent pl-4 font-jost text-xl font-normal leading-[1.875rem] text-stone-900 placeholder:text-neutral-400 focus:outline-none dark:text-white [&::-webkit-search-cancel-button]:hidden"
     />
   );
 }

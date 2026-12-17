@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 import { useBreedSearchQuery, type BreedSearchResult } from "@/hooks";
@@ -24,7 +25,15 @@ import {
 } from "@/components";
 
 export default function Search() {
-  const [term, setTerm] = useState("");
+  return (
+    <Suspense fallback={<p role="status">Loading search…</p>}>
+      <SearchResults />
+    </Suspense>
+  );
+}
+
+function SearchResults() {
+  const term = useSearchParams().get("q")?.trim() ?? "";
 
   const breedsQuery = useBreedSearchQuery(term);
   const searchedBreeds = (breedsQuery.data ?? []).filter(
@@ -32,17 +41,13 @@ export default function Search() {
       Boolean(breed.image?.url),
   );
 
-  const searchBreeds = (searchTerm: string) => {
-    setTerm(searchTerm.trim());
-  };
-
   return (
     <Container>
       <LeftContent isActive={4} />
       <RightSectionContainer>
         <LinkContainer>
           <Burger isActive={4} />
-          <SearchBar onSearch={searchBreeds} />
+          <SearchBar term={term} />
           <Smiles />
         </LinkContainer>
         <ActionsContainer>
