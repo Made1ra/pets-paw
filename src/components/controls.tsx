@@ -3,28 +3,25 @@ import { useBreedStore, useLogStore } from "@/lib/stores";
 import { formatDate } from "@/lib/utils";
 import { DislikeButton, FavouriteButton, LikeButton } from "@/components";
 
-function Controls({
-  reference_image_id,
+export default function Controls({
+  referenceImageId,
   url,
   onLikeDislikeClick,
 }: {
-  reference_image_id: string;
+  referenceImageId: string;
   url: string;
   onLikeDislikeClick: () => void;
 }) {
   const breeds = useBreedStore((state) => state.breeds);
-
   const addBreed = useBreedStore((state) => state.addBreed);
-
   const removeBreed = useBreedStore((state) => state.removeBreed);
-
   const addLog = useLogStore((state) => state.addLog);
 
-  const handleClick = (category: Category, referenceImageId: string) => {
-    const filteredBreeds = breeds.find(
+  const handleClick = (category: Category) => {
+    const savedBreed = breeds.find(
       (breed) => breed.reference_image_id === referenceImageId,
     );
-    if (!filteredBreeds) {
+    if (!savedBreed) {
       addBreed({
         reference_image_id: referenceImageId,
         dateOfEditing: formatDate(new Date()),
@@ -38,7 +35,7 @@ function Controls({
         category,
         action: Action.AddedTo,
       });
-    } else if (filteredBreeds && filteredBreeds.category !== category) {
+    } else if (savedBreed.category !== category) {
       removeBreed(referenceImageId);
 
       addLog({
@@ -58,7 +55,7 @@ function Controls({
       addLog({
         reference_image_id: referenceImageId,
         dateOfEditing: formatDate(new Date()),
-        category: category,
+        category,
         action: Action.AddedTo,
       });
     } else {
@@ -67,7 +64,7 @@ function Controls({
       addLog({
         reference_image_id: referenceImageId,
         dateOfEditing: formatDate(new Date()),
-        category: category,
+        category,
         action: Action.RemovedFrom,
       });
     }
@@ -79,17 +76,9 @@ function Controls({
 
   return (
     <div className="m-4 flex h-11 w-[11.125rem] flex-shrink-0 items-center justify-center sm:h-20 sm:w-64">
-      <LikeButton
-        onClick={() => handleClick(Category.Likes, reference_image_id)}
-      />
-      <FavouriteButton
-        onClick={() => handleClick(Category.Favourites, reference_image_id)}
-      />
-      <DislikeButton
-        onClick={() => handleClick(Category.Dislikes, reference_image_id)}
-      />
+      <LikeButton onClick={() => handleClick(Category.Likes)} />
+      <FavouriteButton onClick={() => handleClick(Category.Favourites)} />
+      <DislikeButton onClick={() => handleClick(Category.Dislikes)} />
     </div>
   );
 }
-
-export default Controls;

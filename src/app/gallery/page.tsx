@@ -34,19 +34,10 @@ import {
   UploadButton,
 } from "@/components";
 
-type GalleryImage = {
-  id: string;
-  url: string;
-  breeds?: { reference_image_id: string; id: string; name?: string }[];
-};
-
 export default function Gallery() {
   const breeds = useBreedStore((state) => state.breeds);
-
   const addBreed = useBreedStore((state) => state.addBreed);
-
   const removeBreed = useBreedStore((state) => state.removeBreed);
-
   const addLog = useLogStore((state) => state.addLog);
 
   const [order, setOrder] = useState("Random");
@@ -97,7 +88,7 @@ export default function Gallery() {
       value === appliedFilters.value;
     setAppliedFilters(nextFilters);
     if (unchanged) {
-      void imagesQuery.refetch();
+      imagesQuery.refetch();
     }
   };
 
@@ -118,8 +109,8 @@ export default function Gallery() {
   };
 
   const handleClick = (id: string, url: string) => {
-    const filteredBreeds = breeds.find((breed) => breed.url === url);
-    if (!filteredBreeds) {
+    const savedBreed = breeds.find((breed) => breed.url === url);
+    if (!savedBreed) {
       addBreed({
         reference_image_id: id,
         dateOfEditing: formatDate(new Date()),
@@ -134,10 +125,10 @@ export default function Gallery() {
         action: Action.AddedTo,
       });
     } else {
-      removeBreed(filteredBreeds.reference_image_id);
+      removeBreed(savedBreed.reference_image_id);
 
       addLog({
-        reference_image_id: filteredBreeds.reference_image_id,
+        reference_image_id: savedBreed.reference_image_id,
         dateOfEditing: formatDate(new Date()),
         category: Category.Favourites,
         action: Action.RemovedFrom,
@@ -227,9 +218,7 @@ export default function Gallery() {
               {searchedBreeds.map((breed) => (
                 <PetImage key={breed.id} url={breed.url}>
                   <SmallFavouriteButton
-                    isFavourite={
-                      breeds.find((b) => b.url === breed.url) !== undefined
-                    }
+                    isFavourite={breeds.some(({ url }) => url === breed.url)}
                     onClick={() => handleClick(breed.id, breed.url)}
                   />
                 </PetImage>

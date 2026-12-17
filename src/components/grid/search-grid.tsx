@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button, PetImage } from "@/components";
+import groupImages from "./group-images";
 
 export default function SearchGrid({
   images,
@@ -12,67 +13,63 @@ export default function SearchGrid({
     id: string;
   }[];
 }) {
-  const gridPattern: Array<typeof images> = [];
-  const gridSize = 5;
-  for (let i = 0; i < images.length; i += gridSize) {
-    gridPattern.push(images.slice(i, i + gridSize));
-  }
+  const imageGroups = groupImages(images);
 
   return (
     <div className="mt-2 hidden w-full flex-col gap-5 sm:flex">
-      {gridPattern.map((_, i) =>
-        i % 2 === 0 ? (
+      {imageGroups.map(([first, second, third, fourth, fifth], index) =>
+        index % 2 === 0 ? (
           <div
             className="grid w-full grid-cols-3 grid-rows-[repeat(3,8.75rem)] gap-5"
-            key={gridPattern[i][0].id}
+            key={first.id}
           >
             <PetImage
-              className={`col-start-1 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][0] && "invisible"}`}
-              url={gridPattern[i][0]?.image?.url}
+              className={`col-start-1 row-span-2 row-start-1 bg-stone-300 ${!first && "invisible"}`}
+              url={first?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][0]?.id}`}>
+              <Link href={`/breeds/${first?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][0]?.name}
+                  {first?.name}
                 </Button>
               </Link>
             </PetImage>
             <PetImage
-              className={`col-start-2 row-start-1 bg-stone-300 ${!gridPattern[i][1] && "invisible"}`}
-              url={gridPattern[i][1]?.image?.url}
+              className={`col-start-2 row-start-1 bg-stone-300 ${!second && "invisible"}`}
+              url={second?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][1]?.id}`}>
+              <Link href={`/breeds/${second?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][1]?.name}
+                  {second?.name}
                 </Button>
               </Link>
             </PetImage>
             <PetImage
-              className={`col-start-3 row-start-1 bg-stone-300 ${!gridPattern[i][2] && "invisible"}`}
-              url={gridPattern[i][2]?.image?.url}
+              className={`col-start-3 row-start-1 bg-stone-300 ${!third && "invisible"}`}
+              url={third?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][2]?.id}`}>
+              <Link href={`/breeds/${third?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][2]?.name}
+                  {third?.name}
                 </Button>
               </Link>
             </PetImage>
             <PetImage
-              className={`col-span-2 col-start-2 row-span-2 row-start-2 bg-stone-300 ${!gridPattern[i][3] && "invisible"}`}
-              url={gridPattern[i][3]?.image?.url}
+              className={`col-span-2 col-start-2 row-span-2 row-start-2 bg-stone-300 ${!fourth && "invisible"}`}
+              url={fourth?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][3]?.id}`}>
+              <Link href={`/breeds/${fourth?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][3]?.name}
+                  {fourth?.name}
                 </Button>
               </Link>
             </PetImage>
             <PetImage
-              className={`col-start-1 row-start-3 bg-stone-300 ${!gridPattern[i][4] && "invisible"}`}
-              url={gridPattern[i][4]?.image?.url}
+              className={`col-start-1 row-start-3 bg-stone-300 ${!fifth && "invisible"}`}
+              url={fifth?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][4]?.id}`}>
+              <Link href={`/breeds/${fifth?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][4]?.name}
+                  {fifth?.name}
                 </Button>
               </Link>
             </PetImage>
@@ -80,55 +77,55 @@ export default function SearchGrid({
         ) : (
           <div
             className="grid w-full grid-cols-3 grid-rows-[repeat(3,8.75rem)] gap-5"
-            key={gridPattern[i][0].id}
+            key={first.id}
           >
             <PetImage
-              className={`col-start-3 row-start-3 bg-stone-300 ${!gridPattern[i][0] && "invisible"}`}
-              url={gridPattern[i][0]?.image?.url}
+              className={`col-start-3 row-start-3 bg-stone-300 ${!first && "invisible"}`}
+              url={first?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][0]?.id}`}>
+              <Link href={`/breeds/${first?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][0]?.name}
+                  {first?.name}
                 </Button>
               </Link>
             </PetImage>
             <PetImage
-              className={`col-start-2 row-start-3 bg-stone-300 ${!gridPattern[i][1] && "invisible"}`}
-              url={gridPattern[i][1]?.image?.url}
+              className={`col-start-2 row-start-3 bg-stone-300 ${!second && "invisible"}`}
+              url={second?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][1]?.id}`}>
+              <Link href={`/breeds/${second?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][1]?.name}
+                  {second?.name}
                 </Button>
               </Link>
             </PetImage>
             <PetImage
-              className={`col-start-3 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][2] && "invisible"}`}
-              url={gridPattern[i][2]?.image?.url}
+              className={`col-start-3 row-span-2 row-start-1 bg-stone-300 ${!third && "invisible"}`}
+              url={third?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][2]?.id}`}>
+              <Link href={`/breeds/${third?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][2]?.name}
+                  {third?.name}
                 </Button>
               </Link>
             </PetImage>
             <PetImage
-              className={`col-span-2 col-start-1 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][3] && "invisible"}`}
-              url={gridPattern[i][3]?.image?.url}
+              className={`col-span-2 col-start-1 row-span-2 row-start-1 bg-stone-300 ${!fourth && "invisible"}`}
+              url={fourth?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][3]?.id}`}>
+              <Link href={`/breeds/${fourth?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][3]?.name}
+                  {fourth?.name}
                 </Button>
               </Link>
             </PetImage>
             <PetImage
-              className={`col-start-1 row-start-3 bg-stone-300 ${!gridPattern[i][4] && "invisible"}`}
-              url={gridPattern[i][4]?.image?.url}
+              className={`col-start-1 row-start-3 bg-stone-300 ${!fifth && "invisible"}`}
+              url={fifth?.image?.url}
             >
-              <Link href={`/breeds/${gridPattern[i][4]?.id}`}>
+              <Link href={`/breeds/${fifth?.id}`}>
                 <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
-                  {gridPattern[i][4]?.name}
+                  {fifth?.name}
                 </Button>
               </Link>
             </PetImage>

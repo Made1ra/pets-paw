@@ -4,7 +4,7 @@ import { fetcher } from "@/lib/utils";
 
 type BreedOption = { id: string; name: string };
 
-export function useBreedsQuery() {
+export default function useBreedsQuery() {
   return useQuery({
     queryKey: ["breeds"],
     queryFn: ({ signal }) => fetcher<BreedOption[]>("/breeds", { signal }),

@@ -1,3 +1,3 @@
-export * from "./mutation";
+export { default as useUploadImageMutation } from "./mutation";
 export * from "./query";
-export { useTheme } from "./use-theme";
+export { default as useTheme } from "./use-theme";

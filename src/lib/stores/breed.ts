@@ -9,7 +9,7 @@ type BreedState = {
   removeBreed: (id: string) => void;
 };
 
-export const useBreedStore = create<BreedState>()(
+const useBreedStore = create<BreedState>()(
   persist(
     (set) => ({
       breeds: [],
@@ -36,3 +36,5 @@ export const useBreedStore = create<BreedState>()(
     },
   ),
 );
+
+export default useBreedStore;

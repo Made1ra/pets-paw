@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import { fetcher } from "@/lib/utils";
 
-export function useUploadImageMutation(onSuccess: () => void) {
+export default function useUploadImageMutation(onSuccess: () => void) {
   return useMutation({
     mutationFn: (file: File) => {
       const formData = new FormData();

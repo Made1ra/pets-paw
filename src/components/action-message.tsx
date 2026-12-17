@@ -3,7 +3,7 @@ import type { Log } from "@/lib/types";
 
 export default function ActionMessage({
   dateOfEditing,
-  reference_image_id,
+  reference_image_id: referenceImageId,
   category,
   action,
 }: Log) {
@@ -19,7 +19,7 @@ export default function ActionMessage({
           Image ID:
         </span>
         <span className="mx-2 font-jost text-base font-medium leading-normal text-stone-900 dark:text-white">
-          {reference_image_id}
+          {referenceImageId}
         </span>
         <span className="font-jost text-base font-normal leading-normal text-neutral-400">
           was {action} {category}

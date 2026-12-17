@@ -1,6 +1,6 @@
 import { BASE_URL, headers } from "@/lib/constants";
 
-export async function fetcher<T>(
+export default async function fetcher<T>(
   input: string,
   init: RequestInit = {},
 ): Promise<T> {

@@ -23,14 +23,13 @@ export function useGalleryImagesQuery(
   return useQuery({
     queryKey: ["gallery-images", appliedFilters, selectedBreedId],
     queryFn: ({ signal }) => {
-      const breedOrder =
-        appliedFilters.order === "Random"
-          ? "RAND"
-          : appliedFilters.order.toUpperCase();
+      const { order, type, value } = appliedFilters;
+      const breedOrder = order === "Random" ? "RAND" : order.toUpperCase();
+
       let mimeTypes = "";
-      if (appliedFilters.type === "Static") {
+      if (type === "Static") {
         mimeTypes = "jpg,png";
-      } else if (appliedFilters.type === "Animated") {
+      } else if (type === "Animated") {
         mimeTypes = "gif";
       }
 
@@ -39,7 +38,7 @@ export function useGalleryImagesQuery(
         breed_ids: selectedBreedId,
         order: breedOrder,
         mime_types: mimeTypes,
-        limit: appliedFilters.value.match(/\d+/)?.[0] ?? "5",
+        limit: value.match(/\d+/)?.[0] ?? "5",
       });
 
       return fetcher<GalleryImage[]>(`/images/search?${params}`, { signal });

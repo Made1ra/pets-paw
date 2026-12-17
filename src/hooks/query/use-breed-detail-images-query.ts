@@ -8,7 +8,7 @@ type BreedDetailImage = {
   breeds?: { id: string; name: string }[];
 };
 
-export function useBreedDetailImagesQuery(id: string) {
+export default function useBreedDetailImagesQuery(id: string) {
   return useQuery({
     queryKey: ["breed-detail-images", id],
     queryFn: ({ signal }) => {

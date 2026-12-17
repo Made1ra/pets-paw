@@ -11,7 +11,7 @@ type BreedDetail = {
   life_span: string;
 };
 
-export function useBreedDetailQuery(id: string) {
+export default function useBreedDetailQuery(id: string) {
   return useQuery({
     queryKey: ["breed-detail", id],
     queryFn: ({ signal }) =>

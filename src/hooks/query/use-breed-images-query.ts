@@ -8,7 +8,7 @@ type BreedImage = {
   breeds?: { id: string; name: string }[];
 };
 
-export function useBreedImagesQuery(
+export default function useBreedImagesQuery(
   selectedBreedId: string,
   limit: string,
   enabled: boolean,

@@ -8,7 +8,7 @@ type LogState = {
   addLog: (log: Omit<Log, "id">) => void;
 };
 
-export const useLogStore = create<LogState>()(
+const useLogStore = create<LogState>()(
   persist(
     (set) => ({
       logs: [],
@@ -23,3 +23,5 @@ export const useLogStore = create<LogState>()(
     },
   ),
 );
+
+export default useLogStore;

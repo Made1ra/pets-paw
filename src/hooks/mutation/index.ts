@@ -1,1 +1,1 @@
-export { useUploadImageMutation } from "./use-upload-image-mutation";
+export { default } from "./use-upload-image-mutation";

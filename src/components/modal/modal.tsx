@@ -38,12 +38,7 @@ export default function Modal({
     }
   };
 
-  let isResponseOk: boolean | null = null;
-  if (uploadMutation.isSuccess) {
-    isResponseOk = true;
-  } else if (uploadMutation.isError) {
-    isResponseOk = false;
-  }
+  const { isSuccess, isError } = uploadMutation;
 
   if (!isOpen) {
     return null;
@@ -63,15 +58,13 @@ export default function Modal({
             target="_blank"
             href="https://thecatapi.com/privacy"
           >
-            {` upload guidelines `}
+            {" upload guidelines "}
           </a>
           or face deletion.
         </span>
         <div
           className={`relative mt-8 flex h-80 w-full justify-center self-center rounded-[1.25rem] border-2 border-dashed dark:border-rose-400 dark:border-opacity-20 dark:bg-opacity-5 max-sm:h-[10.46875rem] ${
-            isResponseOk === false
-              ? "border-rose-400 bg-red-100"
-              : "border-red-100 bg-white"
+            isError ? "border-rose-400 bg-red-100" : "border-red-100 bg-white"
           }`}
         >
           <input
@@ -94,8 +87,8 @@ export default function Modal({
                 <UploadBackground />
                 <div className="z-10 font-jost text-xl font-medium leading-[1.875rem] text-stone-900 dark:text-white">
                   Drag here
-                  <span className="text-neutral-400">{` your file or `}</span>
-                  {` Click here `}
+                  <span className="text-neutral-400">{" your file or "}</span>
+                  {" Click here "}
                   <span className="text-neutral-400">to upload</span>
                 </div>
               </>
@@ -107,7 +100,7 @@ export default function Modal({
             ? `Image File Name: ${selectedImage.name}`
             : "No file selected"}
         </div>
-        {isResponseOk === true && (
+        {isSuccess && (
           <div className="mt-8 flex h-[3.75rem] w-full items-center self-center rounded-[0.625rem] bg-white dark:bg-opacity-5">
             <div className="ml-5 h-5 w-5 bg-[url('/success-20.svg')] bg-center bg-no-repeat" />
             <div className="ml-2.5 font-jost text-base font-normal leading-normal text-neutral-400">
@@ -115,7 +108,7 @@ export default function Modal({
             </div>
           </div>
         )}
-        {isResponseOk === false && (
+        {isError && (
           <div className="mt-8 flex h-[3.75rem] w-full items-center self-center rounded-[0.625rem] bg-white dark:bg-opacity-5">
             <div className="ml-5 h-5 w-5 bg-[url('/error-20.svg')] bg-center bg-no-repeat" />
             <div className="ml-2.5 font-jost text-base font-normal leading-normal text-neutral-400">
@@ -123,7 +116,7 @@ export default function Modal({
             </div>
           </div>
         )}
-        {selectedImage && isResponseOk === null && (
+        {selectedImage && !isSuccess && !isError && (
           <UploadPhotoButton
             isUploading={uploadMutation.isPending}
             onClick={uploadImage}

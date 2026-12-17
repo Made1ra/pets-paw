@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-export function useTheme() {
+export default function useTheme() {
   const isLocalStorageAvailable =
     typeof window !== "undefined" && window.localStorage;
 

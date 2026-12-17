@@ -3,6 +3,7 @@ import type { Breed } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { useBreedStore, useLogStore } from "@/lib/stores";
 import { PetImage } from "@/components";
+import groupImages from "./group-images";
 
 export default function VotedGrid({
   type,
@@ -14,11 +15,7 @@ export default function VotedGrid({
   const removeBreed = useBreedStore((state) => state.removeBreed);
   const addLog = useLogStore((state) => state.addLog);
 
-  const gridPattern: Array<typeof images> = [];
-  const gridSize = 5;
-  for (let i = 0; i < images.length; i += gridSize) {
-    gridPattern.push(images.slice(i, i + gridSize));
-  }
+  const imageGroups = groupImages(images);
 
   const handleClick = (referenceImageId: string) => {
     removeBreed(referenceImageId);
@@ -32,73 +29,63 @@ export default function VotedGrid({
 
   return (
     <div className="mt-2 hidden w-full flex-col gap-5 sm:flex">
-      {gridPattern.map((_, i) =>
-        i % 2 === 0 ? (
+      {imageGroups.map(([first, second, third, fourth, fifth], index) =>
+        index % 2 === 0 ? (
           <div
             className="grid w-full grid-cols-3 grid-rows-[repeat(3,8.75rem)] gap-5"
-            key={gridPattern[i][0].reference_image_id}
+            key={first.reference_image_id}
           >
             <PetImage
-              className={`col-start-1 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][0] && "invisible"}`}
-              url={gridPattern[i][0]?.url}
+              className={`col-start-1 row-span-2 row-start-1 bg-stone-300 ${!first && "invisible"}`}
+              url={first?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][0].reference_image_id)
-                  }
+                  onClick={() => handleClick(first.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
             </PetImage>
             <PetImage
-              className={`col-start-2 row-start-1 bg-stone-300 ${!gridPattern[i][1] && "invisible"}`}
-              url={gridPattern[i][1]?.url}
+              className={`col-start-2 row-start-1 bg-stone-300 ${!second && "invisible"}`}
+              url={second?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][1].reference_image_id)
-                  }
+                  onClick={() => handleClick(second.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
             </PetImage>
             <PetImage
-              className={`col-start-3 row-start-1 bg-stone-300 ${!gridPattern[i][2] && "invisible"}`}
-              url={gridPattern[i][2]?.url}
+              className={`col-start-3 row-start-1 bg-stone-300 ${!third && "invisible"}`}
+              url={third?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][2].reference_image_id)
-                  }
+                  onClick={() => handleClick(third.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
             </PetImage>
             <PetImage
-              className={`col-span-2 col-start-2 row-span-2 row-start-2 bg-stone-300 ${!gridPattern[i][3] && "invisible"}`}
-              url={gridPattern[i][3]?.url}
+              className={`col-span-2 col-start-2 row-span-2 row-start-2 bg-stone-300 ${!fourth && "invisible"}`}
+              url={fourth?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][3].reference_image_id)
-                  }
+                  onClick={() => handleClick(fourth.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
             </PetImage>
             <PetImage
-              className={`col-start-1 row-start-3 bg-stone-300 ${!gridPattern[i][4] && "invisible"}`}
-              url={gridPattern[i][4]?.url}
+              className={`col-start-1 row-start-3 bg-stone-300 ${!fifth && "invisible"}`}
+              url={fifth?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][4].reference_image_id)
-                  }
+                  onClick={() => handleClick(fifth.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
@@ -107,69 +94,59 @@ export default function VotedGrid({
         ) : (
           <div
             className="grid w-full grid-cols-3 grid-rows-[repeat(3,8.75rem)] gap-5"
-            key={gridPattern[i][0].reference_image_id}
+            key={first.reference_image_id}
           >
             <PetImage
-              className={`col-start-3 row-start-3 bg-stone-300 ${!gridPattern[i][0] && "invisible"}`}
-              url={gridPattern[i][0]?.url}
+              className={`col-start-3 row-start-3 bg-stone-300 ${!first && "invisible"}`}
+              url={first?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][0].reference_image_id)
-                  }
+                  onClick={() => handleClick(first.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
             </PetImage>
             <PetImage
-              className={`col-start-2 row-start-3 bg-stone-300 ${!gridPattern[i][1] && "invisible"}`}
-              url={gridPattern[i][1]?.url}
+              className={`col-start-2 row-start-3 bg-stone-300 ${!second && "invisible"}`}
+              url={second?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][1].reference_image_id)
-                  }
+                  onClick={() => handleClick(second.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
             </PetImage>
             <PetImage
-              className={`col-start-3 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][2] && "invisible"}`}
-              url={gridPattern[i][2]?.url}
+              className={`col-start-3 row-span-2 row-start-1 bg-stone-300 ${!third && "invisible"}`}
+              url={third?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][2].reference_image_id)
-                  }
+                  onClick={() => handleClick(third.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
             </PetImage>
             <PetImage
-              className={`col-span-2 col-start-1 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][3] && "invisible"}`}
-              url={gridPattern[i][3]?.url}
+              className={`col-span-2 col-start-1 row-span-2 row-start-1 bg-stone-300 ${!fourth && "invisible"}`}
+              url={fourth?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][3].reference_image_id)
-                  }
+                  onClick={() => handleClick(fourth.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}
             </PetImage>
             <PetImage
-              className={`col-start-1 row-start-3 bg-stone-300 ${!gridPattern[i][4] && "invisible"}`}
-              url={gridPattern[i][4]?.url}
+              className={`col-start-1 row-start-3 bg-stone-300 ${!fifth && "invisible"}`}
+              url={fifth?.url}
             >
               {type === Category.Favourites && (
                 <div
-                  onClick={() =>
-                    handleClick(gridPattern[i][4].reference_image_id)
-                  }
+                  onClick={() => handleClick(fifth.reference_image_id)}
                   className="absolute z-10 h-10 w-10 rounded-[0.625rem] bg-white bg-[url('/fav-color-20.svg')] bg-center bg-no-repeat hover:bg-rose-400 hover:bg-[url('/fav-full-white-20.svg')]"
                 />
               )}

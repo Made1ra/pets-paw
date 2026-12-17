@@ -33,7 +33,7 @@ export default function Voting() {
   const randomImage = imageQuery.data ?? null;
 
   const handleLikeDislikeClick = () => {
-    void imageQuery.refetch();
+    imageQuery.refetch();
   };
 
   return (
@@ -64,8 +64,8 @@ export default function Voting() {
             )}
             <ControlsContainer>
               <Controls
-                reference_image_id={randomImage ? randomImage.id : ""}
-                url={randomImage ? randomImage.url : ""}
+                referenceImageId={randomImage?.id ?? ""}
+                url={randomImage?.url ?? ""}
                 onLikeDislikeClick={handleLikeDislikeClick}
               />
             </ControlsContainer>

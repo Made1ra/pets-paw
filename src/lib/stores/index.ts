@@ -1,2 +1,2 @@
-export * from "./breed";
-export * from "./log";
+export { default as useBreedStore } from "./breed";
+export { default as useLogStore } from "./log";
