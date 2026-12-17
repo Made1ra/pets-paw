@@ -10,7 +10,7 @@ export default function Rectangle({
   isActive: boolean;
 }) {
   return (
-    <div className="mb-2 mr-4 hidden cursor-pointer flex-col sm:flex">
+    <div className="mb-2 hidden cursor-pointer flex-col sm:flex">
       <div
         className={`flex h-[12.375rem] w-[8.625rem] items-center justify-center rounded-[1.25rem] border-2 border-white ${
           isActive ? "border-red-100 border-opacity-0" : "border-opacity-60"

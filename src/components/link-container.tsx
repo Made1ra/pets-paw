@@ -4,8 +4,6 @@ export default function LinkContainer({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="flex w-[50rem] items-center justify-start self-start max-sm:ml-4 max-sm:flex-wrap lg:w-[44.375rem]">
-      {children}
-    </div>
+    <div className="flex w-full flex-wrap items-center gap-2.5">{children}</div>
   );
 }

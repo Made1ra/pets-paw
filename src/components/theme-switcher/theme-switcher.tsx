@@ -11,7 +11,7 @@ export default function ThemeSwitcher() {
   };
 
   return (
-    <div className="ml-32 flex flex-row items-center justify-center sm:ml-64">
+    <div className="flex items-center">
       <Eye />
       <ToggleButton onClick={handleClick} />
     </div>

@@ -1,10 +1,10 @@
 .swiper,
 .swiper-wrapper {
-  @apply w-[18.4375rem] rounded-[1.25rem] sm:w-[41.75rem] lg:ml-0 lg:w-[40rem];
+  @apply w-full rounded-[1.25rem];
 }
 
 .swiper-slide {
-  @apply relative h-[10.38306rem] w-[18.4375rem] rounded-[1.25rem] sm:h-[23.5115rem] sm:w-[41.75rem] lg:h-[22.5rem] lg:w-[40rem];
+  @apply relative aspect-video w-full rounded-[1.25rem];
 }
 
 .swiper-pagination-horizontal {
@@ -23,5 +23,5 @@
 .swiper-pagination-custom,
 .swiper-horizontal > .swiper-pagination-bullets,
 .swiper-pagination-bullets.swiper-pagination-horizontal {
-  @apply relative -top-4 left-[17rem] w-[5.625rem] max-sm:left-[6.5rem] max-sm:top-[-2.8rem];
+  @apply relative -top-4 left-1/2 w-[5.625rem] -translate-x-1/2 max-sm:top-[-2.8rem];
 }

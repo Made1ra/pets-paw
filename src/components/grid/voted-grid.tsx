@@ -31,15 +31,15 @@ export default function VotedGrid({
   };
 
   return (
-    <div className="mb-8 mt-2 inline-flex h-fit w-[42.5rem] flex-col items-start gap-5 rounded-[1.25rem] bg-white dark:bg-stone-900 dark:bg-opacity-5 max-sm:hidden">
+    <div className="mt-2 hidden w-full flex-col gap-5 sm:flex">
       {gridPattern.map((_, i) =>
         i % 2 === 0 ? (
           <div
-            className="relative h-[28.75rem] w-[40rem]"
+            className="grid w-full grid-cols-3 grid-rows-[repeat(3,8.75rem)] gap-5"
             key={gridPattern[i][0].reference_image_id}
           >
             <PetImage
-              className={`absolute left-0 top-0 h-[18.75rem] w-[12.5rem] rounded-3xl bg-stone-300 ${!gridPattern[i][0] && "invisible"}`}
+              className={`col-start-1 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][0] && "invisible"}`}
               url={gridPattern[i][0]?.url}
             >
               {type === Category.Favourites && (
@@ -52,7 +52,7 @@ export default function VotedGrid({
               )}
             </PetImage>
             <PetImage
-              className={`absolute -top-80 left-[13.75rem] h-[8.75rem] w-[12.5rem] rounded-3xl bg-stone-300 ${!gridPattern[i][1] && "invisible"}`}
+              className={`col-start-2 row-start-1 bg-stone-300 ${!gridPattern[i][1] && "invisible"}`}
               url={gridPattern[i][1]?.url}
             >
               {type === Category.Favourites && (
@@ -65,7 +65,7 @@ export default function VotedGrid({
               )}
             </PetImage>
             <PetImage
-              className={`absolute left-[27.5rem] top-[-29.75rem] h-[8.75rem] w-[12.5rem] rounded-3xl bg-stone-300 ${!gridPattern[i][2] && "invisible"}`}
+              className={`col-start-3 row-start-1 bg-stone-300 ${!gridPattern[i][2] && "invisible"}`}
               url={gridPattern[i][2]?.url}
             >
               {type === Category.Favourites && (
@@ -78,7 +78,7 @@ export default function VotedGrid({
               )}
             </PetImage>
             <PetImage
-              className={`absolute left-[13.75rem] top-[-29.5rem] h-[18.75rem] w-[26.25rem] rounded-3xl bg-stone-300 ${!gridPattern[i][3] && "invisible"}`}
+              className={`col-span-2 col-start-2 row-span-2 row-start-2 bg-stone-300 ${!gridPattern[i][3] && "invisible"}`}
               url={gridPattern[i][3]?.url}
             >
               {type === Category.Favourites && (
@@ -91,7 +91,7 @@ export default function VotedGrid({
               )}
             </PetImage>
             <PetImage
-              className={`absolute left-0 top-[-39rem] h-[8.75rem] w-[12.5rem] rounded-3xl bg-stone-300 ${!gridPattern[i][4] && "invisible"}`}
+              className={`col-start-1 row-start-3 bg-stone-300 ${!gridPattern[i][4] && "invisible"}`}
               url={gridPattern[i][4]?.url}
             >
               {type === Category.Favourites && (
@@ -106,11 +106,11 @@ export default function VotedGrid({
           </div>
         ) : (
           <div
-            className="relative h-[28.75rem] w-[40rem] origin-top-left rotate-180"
+            className="grid w-full grid-cols-3 grid-rows-[repeat(3,8.75rem)] gap-5"
             key={gridPattern[i][0].reference_image_id}
           >
             <PetImage
-              className={`absolute -left-8 -top-8 h-[8.75rem] w-[12.5rem] origin-top-left rotate-180 rounded-3xl bg-stone-300 ${!gridPattern[i][0] && "invisible"}`}
+              className={`col-start-3 row-start-3 bg-stone-300 ${!gridPattern[i][0] && "invisible"}`}
               url={gridPattern[i][0]?.url}
             >
               {type === Category.Favourites && (
@@ -123,7 +123,7 @@ export default function VotedGrid({
               )}
             </PetImage>
             <PetImage
-              className={`absolute -left-64 top-[-11.75rem] h-[8.75rem] w-[12.5rem] origin-top-left rotate-180 rounded-3xl bg-stone-300 ${!gridPattern[i][1] && "invisible"}`}
+              className={`col-start-2 row-start-3 bg-stone-300 ${!gridPattern[i][1] && "invisible"}`}
               url={gridPattern[i][1]?.url}
             >
               {type === Category.Favourites && (
@@ -136,7 +136,7 @@ export default function VotedGrid({
               )}
             </PetImage>
             <PetImage
-              className={`absolute left-[-29.5rem] top-[-21.5rem] h-[18.75rem] w-[12.5rem] origin-top-left rotate-180 rounded-3xl bg-stone-300 ${!gridPattern[i][2] && "invisible"}`}
+              className={`col-start-3 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][2] && "invisible"}`}
               url={gridPattern[i][2]?.url}
             >
               {type === Category.Favourites && (
@@ -149,7 +149,7 @@ export default function VotedGrid({
               )}
             </PetImage>
             <PetImage
-              className={`relative -left-8 top-[-51rem] h-[18.75rem] w-[26.25rem] origin-top-left rotate-180 rounded-3xl bg-stone-300 ${!gridPattern[i][3] && "invisible"}`}
+              className={`col-span-2 col-start-1 row-span-2 row-start-1 bg-stone-300 ${!gridPattern[i][3] && "invisible"}`}
               url={gridPattern[i][3]?.url}
             >
               {type === Category.Favourites && (
@@ -162,7 +162,7 @@ export default function VotedGrid({
               )}
             </PetImage>
             <PetImage
-              className={`absolute left-[-29.5rem] top-[-80.75rem] h-[8.75rem] w-[12.5rem] origin-top-left rotate-180 rounded-3xl bg-stone-300 ${!gridPattern[i][4] && "invisible"}`}
+              className={`col-start-1 row-start-3 bg-stone-300 ${!gridPattern[i][4] && "invisible"}`}
               url={gridPattern[i][4]?.url}
             >
               {type === Category.Favourites && (

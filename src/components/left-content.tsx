@@ -2,8 +2,8 @@ import { Logo, ThemeSwitcher, Welcome } from "@/components";
 
 export default function LeftContent({ isActive }: { isActive: number }) {
   return (
-    <div className="sticky top-4 z-10 mt-4 flex-col items-start lg:ml-6 lg:flex xl:ml-32 2xl:ml-80">
-      <div className="flex">
+    <div className="z-10 flex w-full max-w-[27.875rem] flex-col items-start lg:sticky lg:top-[1.875rem]">
+      <div className="flex w-full justify-between">
         <Logo />
         <ThemeSwitcher />
       </div>

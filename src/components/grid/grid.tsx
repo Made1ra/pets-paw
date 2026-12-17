@@ -79,20 +79,20 @@ export default function Grid({
   };
 
   return (
-    <div className="mb-8 mt-2 inline-flex h-fit w-[42.5rem] flex-col items-start gap-5 rounded-[1.25rem] bg-white dark:bg-stone-900 dark:bg-opacity-5 max-sm:hidden">
+    <div className="mt-2 hidden w-full flex-col gap-5 sm:flex">
       {gridPattern.map((_, i) =>
         i % 2 === 0 ? (
           <div
-            className="relative h-[28.75rem] w-[40rem]"
+            className="grid w-full grid-cols-3 grid-rows-[repeat(3,8.75rem)] gap-5"
             key={gridPattern[i][0].id}
           >
             <PetImage
-              className="absolute left-0 top-0 h-[18.75rem] w-[12.5rem] rounded-3xl bg-stone-300"
+              className="col-start-1 row-span-2 row-start-1 bg-stone-300"
               url={gridPattern[i][0]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][0].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][0].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-2 top-44 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][0].breeds?.[0]?.name || ""}
                   </Button>
                 </Link>
@@ -110,12 +110,12 @@ export default function Grid({
               )}
             </PetImage>
             <PetImage
-              className="absolute left-[13.75rem] top-[-10rem] h-[18.75rem] w-[26.25rem] rounded-3xl bg-stone-300"
+              className="col-span-2 col-start-2 row-span-2 row-start-2 bg-stone-300"
               url={gridPattern[i][1]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][1].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][1].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-28 top-44 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][1].breeds?.[0]?.name}
                   </Button>
                 </Link>
@@ -133,12 +133,12 @@ export default function Grid({
               )}
             </PetImage>
             <PetImage
-              className="absolute left-[13.75rem] top-[-39.5rem] h-[8.75rem] w-[12.5rem] rounded-3xl bg-stone-300"
+              className="col-start-2 row-start-1 bg-stone-300"
               url={gridPattern[i][2]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][2].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][2].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-2 top-4 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][2].breeds?.[0]?.name}
                   </Button>
                 </Link>
@@ -156,12 +156,12 @@ export default function Grid({
               )}
             </PetImage>
             <PetImage
-              className="absolute left-0 top-[-29.5rem] h-[8.75rem] w-[12.5rem] rounded-3xl bg-stone-300"
+              className="col-start-1 row-start-3 bg-stone-300"
               url={gridPattern[i][3]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][3].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][3].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-2 top-4 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][3].breeds?.[0]?.name}
                   </Button>
                 </Link>
@@ -179,12 +179,12 @@ export default function Grid({
               )}
             </PetImage>
             <PetImage
-              className="absolute left-[27.5rem] top-[-59rem] h-[8.75rem] w-[12.5rem] rounded-3xl bg-stone-300"
+              className="col-start-3 row-start-1 bg-stone-300"
               url={gridPattern[i][4]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][4].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][4].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-2 top-4 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][4].breeds?.[0]?.name}
                   </Button>
                 </Link>
@@ -204,16 +204,16 @@ export default function Grid({
           </div>
         ) : (
           <div
-            className="relative h-[28.75rem] w-[40rem] origin-top-left rotate-180"
+            className="grid w-full grid-cols-3 grid-rows-[repeat(3,8.75rem)] gap-5"
             key={gridPattern[i][0].id}
           >
             <PetImage
-              className="absolute -top-8 left-[-29.5rem] h-[18.75rem] w-[12.5rem] origin-top-left rotate-180 rounded-3xl bg-stone-300"
+              className="col-start-3 row-span-2 row-start-1 bg-stone-300"
               url={gridPattern[i][0]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][0].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][0].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-2 top-44 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][0].breeds?.[0]?.name}
                   </Button>
                 </Link>
@@ -231,12 +231,12 @@ export default function Grid({
               )}
             </PetImage>
             <PetImage
-              className="absolute -left-8 top-[-31.5rem] h-[18.75rem] w-[26.25rem] origin-top-left rotate-180 rounded-3xl bg-stone-300"
+              className="col-span-2 col-start-1 row-span-2 row-start-1 bg-stone-300"
               url={gridPattern[i][1]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][1].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][1].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-28 top-44 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][1].breeds?.[0]?.name}
                   </Button>
                 </Link>
@@ -254,12 +254,12 @@ export default function Grid({
               )}
             </PetImage>
             <PetImage
-              className="absolute left-[-15.5rem] top-[-41.5rem] h-[8.75rem] w-[12.5rem] origin-top-left rotate-180 rounded-3xl bg-stone-300"
+              className="col-start-2 row-start-3 bg-stone-300"
               url={gridPattern[i][2]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][2].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][2].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-2 top-4 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][2].breeds?.[0]?.name}
                   </Button>
                 </Link>
@@ -277,12 +277,12 @@ export default function Grid({
               )}
             </PetImage>
             <PetImage
-              className="absolute -left-8 top-[-51rem] h-[8.75rem] w-[12.5rem] origin-top-left rotate-180 rounded-3xl bg-stone-300"
+              className="col-start-3 row-start-3 bg-stone-300"
               url={gridPattern[i][3]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][3].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][3].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-2 top-4 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][3].breeds?.[0]?.name}
                   </Button>
                 </Link>
@@ -300,12 +300,12 @@ export default function Grid({
               )}
             </PetImage>
             <PetImage
-              className="absolute left-[-29.75rem] top-[-80.75rem] h-[8.75rem] w-[12.5rem] origin-top-left rotate-180 rounded-3xl bg-stone-300"
+              className="col-start-1 row-start-3 bg-stone-300"
               url={gridPattern[i][4]?.url ?? ""}
             >
               {type === "Breeds" && gridPattern[i][4].breeds?.[0] && (
                 <Link href={`/breeds/${gridPattern[i][4].breeds?.[0]?.id}`}>
-                  <Button className="absolute left-2 top-4 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {gridPattern[i][4].breeds?.[0]?.name}
                   </Button>
                 </Link>

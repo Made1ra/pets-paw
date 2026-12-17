@@ -4,7 +4,7 @@ export default function RightContent({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="hidden flex-1 flex-col items-end lg:-mr-[8.5rem] lg:flex">
+    <div className="hidden w-full max-w-[42.5rem] justify-self-end lg:block">
       {children}
     </div>
   );

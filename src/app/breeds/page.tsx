@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, type ChangeEvent } from "react";
+import { useState, type ChangeEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -33,10 +33,6 @@ type BreedImage = {
 };
 
 export default function Breeds() {
-  const [isSmallScreen, setIsSmallScreen] = useState(
-    typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 640px)").matches,
-  );
   const [breedValue, setBreedValue] = useState("All breeds");
   const [value, setValue] = useState("Limit: 10");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(
@@ -76,22 +72,6 @@ export default function Breeds() {
     setBreedValue(event.target.value);
   };
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const mediaQuery = window.matchMedia("(max-width: 640px)");
-
-      const handleScreenChange = (event: MediaQueryListEvent) => {
-        setIsSmallScreen(event.matches);
-      };
-
-      mediaQuery.addEventListener("change", handleScreenChange);
-
-      return () => {
-        mediaQuery.removeEventListener("change", handleScreenChange);
-      };
-    }
-  }, []);
-
   return (
     <Container>
       <LeftSection isActive={pathname === "/breeds" ? 2 : 4} />
@@ -105,53 +85,22 @@ export default function Breeds() {
           <NavigationContainer>
             <SmallLink />
             <LargeTextButton>BREEDS</LargeTextButton>
-            {isSmallScreen ? (
-              <div className="max-sm:flex max-sm:flex-col">
-                <Select
-                  value={breedValue}
-                  onChange={handleChangeBreedValue}
-                  width="14.125rem"
-                  className="dark:bg-opacity-10 dark:text-neutral-400 max-sm:ml-0 max-sm:mt-4 max-sm:w-[18.4375rem]"
-                >
-                  <Option>All breeds</Option>
-                  {breeds.map((breed) => (
-                    <Option key={breed.id}>{breed.name}</Option>
-                  ))}
-                </Select>
-                <div className="max-sm:mt-4 max-sm:flex max-sm:items-center">
-                  <Select
-                    value={value}
-                    onChange={handleChangeValue}
-                    width="6.3125rem"
-                    className="dark:bg-opacity-10 dark:text-neutral-400 max-sm:ml-0 max-sm:w-[12.1875rem]"
-                  >
-                    <Option>Limit: 5</Option>
-                    <Option>Limit: 10</Option>
-                    <Option>Limit: 15</Option>
-                    <Option>Limit: 20</Option>
-                  </Select>
-                  <SortRevertButton onClick={() => setSortDirection("asc")} />
-                  <SortButton onClick={() => setSortDirection("desc")} />
-                </div>
-              </div>
-            ) : (
-              <>
-                <Select
-                  value={breedValue}
-                  onChange={handleChangeBreedValue}
-                  width="14.125rem"
-                  className="dark:bg-opacity-10 dark:text-neutral-400 max-sm:ml-0 max-sm:mt-4 max-sm:w-[18.4375rem]"
-                >
-                  <Option>All breeds</Option>
-                  {breeds.map((breed) => (
-                    <Option key={breed.id}>{breed.name}</Option>
-                  ))}
-                </Select>
+            <div className="flex min-w-[12rem] flex-1 flex-wrap items-center gap-y-2.5 max-sm:min-w-full">
+              <Select
+                value={breedValue}
+                onChange={handleChangeBreedValue}
+                className="min-w-[7rem] flex-1 dark:bg-opacity-10 dark:text-neutral-400 max-sm:ml-0 max-sm:min-w-full"
+              >
+                <Option>All breeds</Option>
+                {breeds.map((breed) => (
+                  <Option key={breed.id}>{breed.name}</Option>
+                ))}
+              </Select>
+              <div className="flex items-center max-sm:w-full">
                 <Select
                   value={value}
                   onChange={handleChangeValue}
-                  width="6.3125rem"
-                  className="dark:bg-opacity-10 dark:text-neutral-400 max-sm:ml-0 max-sm:w-[12.1875rem]"
+                  className="w-[6.3125rem] dark:bg-opacity-10 dark:text-neutral-400 max-sm:ml-0 max-sm:flex-1"
                 >
                   <Option>Limit: 5</Option>
                   <Option>Limit: 10</Option>
@@ -160,14 +109,14 @@ export default function Breeds() {
                 </Select>
                 <SortRevertButton onClick={() => setSortDirection("asc")} />
                 <SortButton onClick={() => setSortDirection("desc")} />
-              </>
-            )}
+              </div>
+            </div>
           </NavigationContainer>
-          <div className="-ml-5 flex flex-col self-center sm:hidden">
+          <div className="flex w-full flex-col gap-5 sm:hidden">
             {displayedBreeds.map((breed) => (
               <PetImage key={breed.id} url={breed.url}>
                 <Link href={`/breeds/${breed.breeds[0]?.id}`}>
-                  <Button className="absolute left-14 top-20 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {breed.breeds[0]?.name}
                   </Button>
                 </Link>

@@ -52,7 +52,7 @@ export default function Voting() {
           </NavigationContainer>
           <ImageContainer>
             {randomImage && (
-              <div className="relative h-[10.38306rem] w-[18.4375rem] rounded-[1.25rem] sm:h-[23.5115rem] sm:w-[41.75rem] lg:h-[22.5rem] lg:w-[40rem]">
+              <div className="relative col-start-1 row-span-2 row-start-1 aspect-video w-full rounded-[1.25rem]">
                 <Image
                   className="rounded-[1.25rem]"
                   src={randomImage.url}

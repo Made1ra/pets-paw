@@ -21,7 +21,7 @@ export default function UploadPhotoButton({
 
   return (
     <button
-      className={`mt-8 flex h-10 w-[10.75rem] items-center justify-center self-center rounded-[0.625rem] text-center max-sm:w-[20.9375rem] ${isHovered ? "bg-red-100" : "bg-rose-400"}`}
+      className={`mt-8 flex h-10 w-[10.75rem] items-center justify-center self-center rounded-[0.625rem] text-center max-sm:w-full ${isHovered ? "bg-red-100" : "bg-rose-400"}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}

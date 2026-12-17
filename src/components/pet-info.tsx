@@ -14,17 +14,15 @@ export default function PetInfo({
   lifeSpan: string;
 }) {
   return (
-    <div className="mt-6 h-fit w-[40rem] rounded-[1.25rem] border-2 border-red-100 p-2 dark:border-rose-400 dark:border-opacity-20 max-sm:w-[18.4375rem] sm:ml-14 lg:ml-0">
-      <div className="flex justify-center">
-        <div className="z-20 -mt-8 w-fit bg-white text-center font-jost text-4xl font-medium text-stone-900 dark:bg-zinc-800 dark:bg-opacity-5 dark:text-white">
-          {name}
-        </div>
-      </div>
+    <fieldset className="mt-6 w-full min-w-0 rounded-[1.25rem] border-2 border-red-100 p-2 dark:border-rose-400 dark:border-opacity-20">
+      <legend className="mx-auto text-center font-jost text-4xl font-medium text-stone-900 dark:text-white">
+        {name}
+      </legend>
       <div className="text-center font-jost text-xl font-medium text-neutral-400">
         {description}
       </div>
       <div className="mt-4 flex max-sm:flex-col">
-        <div className="w-[16.875rem]">
+        <div className="min-w-0 flex-1">
           <span className="font-jost text-base font-medium text-stone-900 dark:text-white">
             Temperament:
             <br />
@@ -34,7 +32,7 @@ export default function PetInfo({
           </span>
         </div>
         <div className="flex-1 sm:ml-4">
-          <div className="w-[16.33063rem]">
+          <div>
             <span className="font-jost text-base font-medium text-stone-900 dark:text-white">
               Origin:
             </span>
@@ -42,7 +40,7 @@ export default function PetInfo({
               {` ${origin}`}
             </span>
           </div>
-          <div className="mt-2 w-[16.33063rem]">
+          <div className="mt-2">
             <span className="font-jost text-base font-medium text-stone-900 dark:text-white">
               Weight:
             </span>
@@ -50,7 +48,7 @@ export default function PetInfo({
               {` ${weight} kgs`}
             </span>
           </div>
-          <div className="mt-2 w-[16.875rem]">
+          <div className="mt-2">
             <span className="font-jost text-base font-medium text-stone-900 dark:text-white">
               Life span:
             </span>
@@ -60,6 +58,6 @@ export default function PetInfo({
           </div>
         </div>
       </div>
-    </div>
+    </fieldset>
   );
 }

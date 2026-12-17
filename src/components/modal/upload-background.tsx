@@ -6,7 +6,7 @@ export default function UploadBackground() {
   const { theme } = useTheme();
 
   return (
-    <div className="fixed">
+    <div className="absolute">
       {theme ? (
         <svg
           xmlns="http://www.w3.org/2000/svg"

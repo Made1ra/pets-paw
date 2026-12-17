@@ -8,7 +8,7 @@ export default function ActionMessage({
   action,
 }: Log) {
   return (
-    <div className="mb-3 flex h-[7.375rem] w-[18.4375rem] flex-shrink-0 flex-row items-center justify-between rounded-[0.625rem] bg-stone-50 px-4 py-4 dark:bg-white dark:bg-opacity-5 sm:h-[3.75rem] sm:w-[47rem] lg:w-[42.25rem]">
+    <div className="mb-3 flex h-[7.375rem] w-full flex-shrink-0 flex-row items-center justify-between rounded-[0.625rem] bg-stone-50 px-4 py-4 dark:bg-white dark:bg-opacity-5 sm:h-[3.75rem]">
       <div className="flex h-[1.875rem] w-[3.8125rem] items-center justify-center rounded-[0.3125rem] bg-white dark:bg-stone-900">
         <div className="w-[2.5625rem] font-jost text-base font-normal leading-normal text-stone-900 dark:text-white">
           {dateOfEditing}

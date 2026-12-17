@@ -148,7 +148,7 @@ export default function Gallery() {
   return (
     <>
       {isModalOpen && (
-        <div className="absolute -left-5 top-0 z-20 h-screen w-screen bg-stone-900 bg-opacity-60" />
+        <div className="fixed inset-0 z-20 bg-stone-900 bg-opacity-60" />
       )}
       <Container>
         <LeftSection isActive={pathname === "/gallery" ? 3 : 4} />
@@ -164,28 +164,26 @@ export default function Gallery() {
               <LargeTextButton>GALLERY</LargeTextButton>
               <UploadButton onClick={openModal} />
             </NavigationContainer>
-            <div className="flex h-fit w-[18.4375rem] flex-wrap rounded-[1.25rem] bg-stone-50 py-4 pr-4 dark:bg-white dark:bg-opacity-5 max-sm:w-[18.5rem] sm:w-[47rem] lg:w-[42.5rem]">
+            <div className="mb-5 flex w-full flex-wrap rounded-[1.25rem] bg-stone-50 py-4 pr-4 dark:bg-white dark:bg-opacity-5">
               <div className="flex w-full max-sm:flex-col max-sm:items-center max-sm:justify-center">
-                <div className="flex w-1/2 flex-col max-sm:w-[17.1875rem]">
+                <div className="flex w-1/2 flex-col max-sm:w-full">
                   <Label>ORDER</Label>
                   <Select
                     value={order}
                     onChange={handleOrderChange}
                     className="bg-white dark:bg-stone-900 dark:text-white"
-                    width="18.125rem"
                   >
                     <Option>Random</Option>
                     <Option>Desc</Option>
                     <Option>Asc</Option>
                   </Select>
                 </div>
-                <div className="flex w-1/2 flex-col max-sm:mt-4 max-sm:w-[17.1875rem]">
+                <div className="flex w-1/2 flex-col max-sm:mt-4 max-sm:w-full">
                   <Label>TYPE</Label>
                   <Select
                     value={type}
                     onChange={handleTypeChange}
                     className="bg-white dark:bg-stone-900 dark:text-white"
-                    width="18.125rem"
                   >
                     <Option>All</Option>
                     <Option>Static</Option>
@@ -194,13 +192,12 @@ export default function Gallery() {
                 </div>
               </div>
               <div className="mt-4 flex w-full items-end justify-start max-sm:flex-col max-sm:items-center max-sm:justify-center">
-                <div className="flex w-1/2 flex-col max-sm:w-[17.1875rem]">
+                <div className="flex w-1/2 flex-col max-sm:w-full">
                   <Label>BREED</Label>
                   <Select
                     value={breedValue}
                     onChange={handleBreedValueChange}
                     className="bg-white dark:bg-stone-900 dark:text-white"
-                    width="18.125rem"
                   >
                     <Option>None</Option>
                     {allBreeds.map((breed) => (
@@ -208,14 +205,13 @@ export default function Gallery() {
                     ))}
                   </Select>
                 </div>
-                <div className="flex w-1/2 items-end max-sm:mt-4 max-sm:w-[17.1875rem] max-sm:flex-col">
-                  <div className="flex w-5/6 flex-col max-sm:w-full">
+                <div className="flex w-1/2 items-end max-sm:mt-4 max-sm:w-full max-sm:flex-col">
+                  <div className="flex min-w-0 flex-1 flex-col max-sm:w-full">
                     <Label>LIMIT</Label>
                     <Select
                       value={value}
                       onChange={handleValueChange}
                       className="bg-white dark:bg-stone-900 dark:text-white"
-                      width="15rem"
                     >
                       <Option>5 items per page</Option>
                       <Option>10 items per page</Option>
@@ -227,7 +223,7 @@ export default function Gallery() {
                 </div>
               </div>
             </div>
-            <div className="-ml-5 flex flex-col self-center sm:hidden">
+            <div className="flex w-full flex-col gap-5 sm:hidden">
               {searchedBreeds.map((breed) => (
                 <PetImage key={breed.id} url={breed.url}>
                   <SmallFavouriteButton

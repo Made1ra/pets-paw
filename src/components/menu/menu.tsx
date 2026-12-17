@@ -19,7 +19,7 @@ export default function Menu({
   return (
     <div className="fixed left-0 top-0 z-30 flex h-full w-full flex-col rounded-[1.25rem] bg-stone-50 dark:bg-stone-800 lg:hidden">
       <CloseButton onClick={onClose} />
-      <div className="mt-4 flex flex-col justify-center self-center max-sm:-ml-24 sm:flex-row sm:self-auto">
+      <div className="mt-4 flex flex-col justify-center gap-5 self-center sm:flex-row">
         {rectangles.map((rectangle, i) => (
           <div key={rectangle.text}>
             <Link href={`/${rectangle.text.toLowerCase()}`} onClick={onClose}>
@@ -30,7 +30,7 @@ export default function Menu({
               />
             </Link>
             <Link href={`/${rectangle.text.toLowerCase()}`} onClick={onClose}>
-              <TextButton className="ml-0 mt-5" isActive={isActive === i + 1}>
+              <TextButton isActive={isActive === i + 1}>
                 {rectangle.text}
               </TextButton>
             </Link>

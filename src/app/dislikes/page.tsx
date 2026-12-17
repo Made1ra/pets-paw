@@ -44,7 +44,7 @@ export default function Dislikes() {
             <TextSpan>No item found</TextSpan>
           ) : (
             <>
-              <div className="-ml-5 flex flex-col self-center sm:hidden">
+              <div className="flex w-full flex-col gap-5 sm:hidden">
                 {filteredBreeds.map((breed) => (
                   <PetImage key={breed.reference_image_id} url={breed.url} />
                 ))}

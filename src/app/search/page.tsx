@@ -55,11 +55,11 @@ export default function Search() {
               Search results for: <BoldText>{term}</BoldText>
             </TextSpan>
           )}
-          <div className="-ml-5 flex flex-col self-center sm:hidden">
+          <div className="flex w-full flex-col gap-5 sm:hidden">
             {searchedBreeds.map((breed) => (
               <PetImage key={breed.id} url={breed.image.url}>
                 <Link href={`/breeds/${breed.id}`}>
-                  <Button className="absolute left-14 top-20 z-20 mt-20 h-[2.125rem] w-[11.25rem] dark:bg-zinc-800">
+                  <Button className="absolute bottom-2 left-1/2 z-20 max-w-[90%] -translate-x-1/2 truncate dark:bg-zinc-800">
                     {breed.name}
                   </Button>
                 </Link>
