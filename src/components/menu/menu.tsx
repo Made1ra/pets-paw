@@ -17,7 +17,7 @@ export default function Menu({
   }
 
   return (
-    <div className="fixed left-0 top-0 z-30 flex h-full w-full flex-col rounded-[1.25rem] bg-stone-50 dark:bg-stone-800 lg:hidden">
+    <div className="fixed top-0 left-0 z-30 flex h-full w-full flex-col rounded-[1.25rem] bg-stone-50 lg:hidden dark:bg-stone-800">
       <CloseButton onClick={onClose} />
       <div className="mt-4 flex flex-col justify-center gap-5 self-center sm:flex-row">
         {rectangles.map((rectangle, i) => (

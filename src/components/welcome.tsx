@@ -6,7 +6,7 @@ import { Rectangle, TextButton } from "@/components";
 export default function Welcome({ isActive }: { isActive: number }) {
   return (
     <>
-      <p className="mt-16 w-[11.375rem] font-jost text-[2.75rem] font-medium leading-[3.625rem] text-stone-900 dark:text-white">
+      <p className="mt-16 w-[11.375rem] font-jost text-[2.75rem] leading-[3.625rem] font-medium text-stone-900 dark:text-white">
         Hi!👋
       </p>
       <p className="mt-4 font-jost text-xl font-normal text-neutral-400">

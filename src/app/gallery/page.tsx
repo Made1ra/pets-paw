@@ -138,9 +138,7 @@ export default function Gallery() {
 
   return (
     <>
-      {isModalOpen && (
-        <div className="fixed inset-0 z-20 bg-stone-900 bg-opacity-60" />
-      )}
+      {isModalOpen && <div className="fixed inset-0 z-20 bg-stone-900/60" />}
       <Container>
         <LeftSection isActive={pathname === "/gallery" ? 3 : 4} />
         <RightSectionContainer>
@@ -155,7 +153,7 @@ export default function Gallery() {
               <LargeTextButton>GALLERY</LargeTextButton>
               <UploadButton onClick={openModal} />
             </NavigationContainer>
-            <div className="mb-5 flex w-full flex-wrap rounded-[1.25rem] bg-stone-50 py-4 pr-4 dark:bg-white dark:bg-opacity-5">
+            <div className="mb-5 flex w-full flex-wrap rounded-[1.25rem] bg-stone-50 py-4 pr-4 dark:bg-white/5">
               <div className="flex w-full max-sm:flex-col max-sm:items-center max-sm:justify-center">
                 <div className="flex w-1/2 flex-col max-sm:w-full">
                   <Label>ORDER</Label>

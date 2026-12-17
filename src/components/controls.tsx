@@ -75,7 +75,7 @@ export default function Controls({
   };
 
   return (
-    <div className="m-4 flex h-11 w-[11.125rem] flex-shrink-0 items-center justify-center sm:h-20 sm:w-64">
+    <div className="m-4 flex h-11 w-[11.125rem] shrink-0 items-center justify-center sm:h-20 sm:w-64">
       <LikeButton onClick={() => handleClick(Category.Likes)} />
       <FavouriteButton onClick={() => handleClick(Category.Favourites)} />
       <DislikeButton onClick={() => handleClick(Category.Dislikes)} />

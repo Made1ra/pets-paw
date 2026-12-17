@@ -1,3 +1,5 @@
+@reference "../../globals.css";
+
 .swiper,
 .swiper-wrapper {
   @apply w-full rounded-[1.25rem];
@@ -12,11 +14,11 @@
 }
 
 .swiper-pagination-bullet {
-  @apply left-2.5 top-2.5 h-2.5 w-2.5 rounded-[0.625rem] bg-red-400;
+  @apply top-2.5 left-2.5 h-2.5 w-2.5 rounded-[0.625rem] bg-red-400;
 }
 
 .swiper-pagination-bullet-active {
-  @apply left-2.5 top-2.5 h-2.5 w-2.5 rounded-[0.625rem] bg-rose-400;
+  @apply top-2.5 left-2.5 h-2.5 w-2.5 rounded-[0.625rem] bg-rose-400;
 }
 
 .swiper-pagination-fraction,

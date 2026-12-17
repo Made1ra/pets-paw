@@ -89,7 +89,7 @@ export default function Breeds() {
               <Select
                 value={breedValue}
                 onChange={handleChangeBreedValue}
-                className="min-w-[7rem] flex-1 dark:bg-opacity-10 dark:text-neutral-400 max-sm:ml-0 max-sm:min-w-full"
+                className="min-w-[7rem] flex-1 max-sm:ml-0 max-sm:min-w-full dark:bg-stone-50/10 dark:text-neutral-400"
               >
                 <Option>All breeds</Option>
                 {breeds.map((breed) => (
@@ -100,7 +100,7 @@ export default function Breeds() {
                 <Select
                   value={value}
                   onChange={handleChangeValue}
-                  className="w-[6.3125rem] dark:bg-opacity-10 dark:text-neutral-400 max-sm:ml-0 max-sm:flex-1"
+                  className="w-[6.3125rem] max-sm:ml-0 max-sm:flex-1 dark:bg-stone-50/10 dark:text-neutral-400"
                 >
                   <Option>Limit: 5</Option>
                   <Option>Limit: 10</Option>

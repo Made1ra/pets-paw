@@ -1,19 +1,34 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-body {
-  @apply font-jost;
+@custom-variant dark (&:where([app-theme="dark"], [app-theme="dark"] *));
+
+@theme inline {
+  --font-jost: var(--font-jost-next);
+}
+
+@theme {
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+}
+
+@layer base {
+  button:enabled,
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  [app-theme="dark"] {
+    @apply bg-stone-900;
+  }
+
+  [app-theme="light"] {
+    @apply bg-stone-50;
+  }
 }
 
 #logo path {
   @apply dark:fill-slate-100;
-}
-
-[app-theme="dark"] {
-  @apply bg-stone-900;
-}
-
-[app-theme="light"] {
-  @apply bg-stone-50;
 }

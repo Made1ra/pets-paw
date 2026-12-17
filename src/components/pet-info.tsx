@@ -14,7 +14,7 @@ export default function PetInfo({
   lifeSpan: string;
 }) {
   return (
-    <fieldset className="mt-6 w-full min-w-0 rounded-[1.25rem] border-2 border-red-100 p-2 dark:border-rose-400 dark:border-opacity-20">
+    <fieldset className="mt-6 w-full min-w-0 rounded-[1.25rem] border-2 border-red-100 p-2 dark:border-rose-400/20">
       <legend className="mx-auto text-center font-jost text-4xl font-medium text-stone-900 dark:text-white">
         {name}
       </legend>

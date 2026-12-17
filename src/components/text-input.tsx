@@ -8,7 +8,7 @@ export default function TextInput({ defaultValue }: { defaultValue: string }) {
       defaultValue={defaultValue}
       required
       pattern=".*\S.*"
-      className="min-w-0 flex-1 bg-transparent pl-4 font-jost text-xl font-normal leading-[1.875rem] text-stone-900 placeholder:text-neutral-400 focus:outline-none dark:text-white [&::-webkit-search-cancel-button]:hidden"
+      className="min-w-0 flex-1 bg-transparent pl-4 font-jost text-xl leading-[1.875rem] font-normal text-stone-900 placeholder:text-neutral-400 focus:outline-hidden dark:text-white [&::-webkit-search-cancel-button]:hidden"
     />
   );
 }

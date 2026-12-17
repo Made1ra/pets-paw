@@ -5,7 +5,7 @@ import Providers from "@/providers";
 
 const jost = Jost({
   subsets: ["latin"],
-  variable: "--font-jost",
+  variable: "--font-jost-next",
 });
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" app-theme="dark">
-      <body className={`${jost.className} antialiased`}>
+      <body className={`${jost.variable} font-jost antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>

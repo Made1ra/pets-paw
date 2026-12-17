@@ -45,16 +45,16 @@ export default function Modal({
   }
 
   return (
-    <div className="fixed inset-y-0 right-0 z-20 flex w-full max-w-[42.5rem] flex-col overflow-y-auto rounded-[1.25rem] bg-stone-50 p-5 dark:bg-stone-800 max-sm:rounded-none sm:inset-y-[1.875rem] sm:right-1/2 sm:w-[calc(100%-3.75rem)] sm:translate-x-1/2 lg:right-[1.875rem] lg:w-[calc(50%-2.5rem)] lg:translate-x-0">
+    <div className="fixed inset-y-0 right-0 z-20 flex w-full max-w-[42.5rem] flex-col overflow-y-auto rounded-[1.25rem] bg-stone-50 p-5 max-sm:rounded-none sm:inset-y-[1.875rem] sm:right-1/2 sm:w-[calc(100%-3.75rem)] sm:translate-x-1/2 lg:right-[1.875rem] lg:w-[calc(50%-2.5rem)] lg:translate-x-0 dark:bg-stone-800">
       <CloseButton onClick={handleClose} />
-      <div className="flex flex-col break-words text-center">
-        <div className="mt-8 font-jost text-4xl font-medium text-stone-900 dark:text-white max-sm:text-xl">
+      <div className="flex flex-col text-center wrap-break-word">
+        <div className="mt-8 font-jost text-4xl font-medium text-stone-900 max-sm:text-xl dark:text-white">
           Upload a .jpg or .png Cat Image
         </div>
-        <span className="mt-4 font-jost text-xl font-normal leading-[1.875rem] text-neutral-400">
+        <span className="mt-4 font-jost text-xl leading-[1.875rem] font-normal text-neutral-400">
           Any uploads must comply with the
           <a
-            className="font-jost text-xl font-normal leading-[1.875rem] text-rose-400"
+            className="font-jost text-xl leading-[1.875rem] font-normal text-rose-400"
             target="_blank"
             href="https://thecatapi.com/privacy"
           >
@@ -63,8 +63,10 @@ export default function Modal({
           or face deletion.
         </span>
         <div
-          className={`relative mt-8 flex h-80 w-full justify-center self-center rounded-[1.25rem] border-2 border-dashed dark:border-rose-400 dark:border-opacity-20 dark:bg-opacity-5 max-sm:h-[10.46875rem] ${
-            isError ? "border-rose-400 bg-red-100" : "border-red-100 bg-white"
+          className={`relative mt-8 flex h-80 w-full justify-center self-center rounded-[1.25rem] border-2 border-dashed max-sm:h-[10.46875rem] dark:border-rose-400/20 ${
+            isError
+              ? "border-rose-400 bg-red-100 dark:bg-red-100/5"
+              : "border-red-100 bg-white dark:bg-white/5"
           }`}
         >
           <input
@@ -85,7 +87,7 @@ export default function Modal({
             ) : (
               <>
                 <UploadBackground />
-                <div className="z-10 font-jost text-xl font-medium leading-[1.875rem] text-stone-900 dark:text-white">
+                <div className="z-10 font-jost text-xl leading-[1.875rem] font-medium text-stone-900 dark:text-white">
                   Drag here
                   <span className="text-neutral-400">{" your file or "}</span>
                   {" Click here "}
@@ -95,23 +97,23 @@ export default function Modal({
             )}
           </div>
         </div>
-        <div className="mt-8 font-jost text-xl font-normal leading-[1.875rem] text-neutral-400">
+        <div className="mt-8 font-jost text-xl leading-[1.875rem] font-normal text-neutral-400">
           {selectedImage
             ? `Image File Name: ${selectedImage.name}`
             : "No file selected"}
         </div>
         {isSuccess && (
-          <div className="mt-8 flex h-[3.75rem] w-full items-center self-center rounded-[0.625rem] bg-white dark:bg-opacity-5">
+          <div className="mt-8 flex h-[3.75rem] w-full items-center self-center rounded-[0.625rem] bg-white dark:bg-white/5">
             <div className="ml-5 h-5 w-5 bg-[url('/success-20.svg')] bg-center bg-no-repeat" />
-            <div className="ml-2.5 font-jost text-base font-normal leading-normal text-neutral-400">
+            <div className="ml-2.5 font-jost text-base leading-normal font-normal text-neutral-400">
               Thanks for the Upload - Cat found!
             </div>
           </div>
         )}
         {isError && (
-          <div className="mt-8 flex h-[3.75rem] w-full items-center self-center rounded-[0.625rem] bg-white dark:bg-opacity-5">
+          <div className="mt-8 flex h-[3.75rem] w-full items-center self-center rounded-[0.625rem] bg-white dark:bg-white/5">
             <div className="ml-5 h-5 w-5 bg-[url('/error-20.svg')] bg-center bg-no-repeat" />
-            <div className="ml-2.5 font-jost text-base font-normal leading-normal text-neutral-400">
+            <div className="ml-2.5 font-jost text-base leading-normal font-normal text-neutral-400">
               No Cat found - try a different one
             </div>
           </div>

@@ -102,11 +102,11 @@ function BreedDetails() {
     <ActionsContainer>
       <NavigationContainer>
         <SmallLink />
-        <div className="ml-2 flex h-10 w-[8.9375rem] items-center justify-center rounded-[0.625rem] bg-red-100 text-center font-jost text-xl font-medium leading-[1.875rem] tracking-widest text-rose-400 hover:bg-rose-400 hover:text-white dark:bg-rose-400 dark:bg-opacity-20 dark:text-rose-400 dark:hover:bg-rose-400 dark:hover:text-white">
+        <div className="ml-2 flex h-10 w-[8.9375rem] items-center justify-center rounded-[0.625rem] bg-red-100 text-center font-jost text-xl leading-[1.875rem] font-medium tracking-widest text-rose-400 hover:bg-rose-400 hover:text-white dark:bg-rose-400/20 dark:text-rose-400 dark:hover:bg-rose-400 dark:hover:text-white">
           BREEDS
         </div>
-        <div className="ml-2 flex h-10 w-fit items-center justify-center rounded-[0.625rem] bg-rose-400 p-4 text-center uppercase text-white hover:bg-red-100 hover:text-rose-400">
-          <div className="w-fit text-center font-jost text-xl font-medium leading-[1.875rem] tracking-widest">
+        <div className="ml-2 flex h-10 w-fit items-center justify-center rounded-[0.625rem] bg-rose-400 p-4 text-center text-white uppercase hover:bg-red-100 hover:text-rose-400">
+          <div className="w-fit text-center font-jost text-xl leading-[1.875rem] font-medium tracking-widest">
             {id}
           </div>
         </div>

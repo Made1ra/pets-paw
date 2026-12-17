@@ -25,7 +25,7 @@ export default function Burger({ isActive }: { isActive: number }) {
   return (
     <>
       <div
-        className="h-[3.75rem] w-[3.75rem] rounded-[1.25rem] bg-white bg-[url('/burger.svg')] bg-center bg-no-repeat dark:bg-opacity-5 max-sm:mr-auto lg:hidden"
+        className="h-[3.75rem] w-[3.75rem] rounded-[1.25rem] bg-white bg-[url('/burger.svg')] bg-center bg-no-repeat max-sm:mr-auto lg:hidden dark:bg-white/5"
         onClick={openMenu}
       />
       <Menu isActive={isActive} isOpen={isModalOpen} onClose={closeMenu} />

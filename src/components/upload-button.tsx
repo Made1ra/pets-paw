@@ -15,7 +15,7 @@ export default function UploadButton({ onClick }: { onClick: () => void }) {
 
   return (
     <div
-      className="flex h-10 cursor-pointer items-center justify-center rounded-[0.625rem] bg-red-100 hover:bg-rose-400 dark:bg-rose-400 dark:bg-opacity-20 dark:hover:bg-rose-400 max-sm:order-last max-sm:mt-4 max-sm:w-full sm:ml-auto sm:w-[8.9375rem]"
+      className="flex h-10 cursor-pointer items-center justify-center rounded-[0.625rem] bg-red-100 hover:bg-rose-400 max-sm:order-last max-sm:mt-4 max-sm:w-full sm:ml-auto sm:w-[8.9375rem] dark:bg-rose-400/20 dark:hover:bg-rose-400"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
@@ -28,7 +28,7 @@ export default function UploadButton({ onClick }: { onClick: () => void }) {
         }`}
       />
       <div
-        className={`w-[3.5625rem] text-center font-jost text-xs font-medium leading-none tracking-widest text-rose-400 ${
+        className={`w-[3.5625rem] text-center font-jost text-xs leading-none font-medium tracking-widest text-rose-400 ${
           isHovered && "text-white"
         }`}
       >

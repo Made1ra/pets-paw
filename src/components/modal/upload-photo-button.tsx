@@ -32,7 +32,7 @@ export default function UploadPhotoButton({
         />
       )}
       <div
-        className={`w-28 text-center font-jost text-xs font-medium uppercase leading-none tracking-widest ${isHovered ? "text-rose-400" : "text-white"}`}
+        className={`w-28 text-center font-jost text-xs leading-none font-medium tracking-widest uppercase ${isHovered ? "text-rose-400" : "text-white"}`}
       >
         {isUploading ? "UPLOADING" : "UPLOAD PHOTO"}
       </div>
